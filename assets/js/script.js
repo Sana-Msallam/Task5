@@ -5,6 +5,16 @@
 // Input: "javascript"
 // Output: "tpircsavaj"
 
+function reverseString(str){
+ let reverse=" ";
+for(let i=str.length-1;i>=0;i--){
+    reverse=reverse +str[i];
+}
+return reverse;
+}
+let input ="javascript";
+let output=reverseString(input);
+console.log(`Input: "${input}", Output: "${output}"`);
 
 
 
@@ -33,7 +43,23 @@
 // Input: "hello"
 // Output: false
 
+function isPalindrome(str){
+    for(let i=0;i<str.length / 2;i++){
+        let charFromEnd=str.length -1 -i;
+        if(str[i]!==str[charFromEnd]){
+        return false;
+        }
+    }
+    return true;
+}
+let input1 = "madam";
+let output1 = isPalindrome(input1);
+console.log(`Input: "${input1}", Output: ${output1}`); 
 
+
+let input2 = "hello";
+let output2 = isPalindrome(input2);
+console.log(`Input: "${input2}", Output: ${output2}`); 
 
 
 
@@ -58,7 +84,18 @@
 // Example:
 // Input: [1, 5, 3, 9, 2]
 // Output: 9
-
+function findMax(arr){
+    let max=arr[0];
+for(let i=1;i<arr.length;i++){
+    if(arr[i]>max){
+        max=arr[i];
+    }
+}
+return max;
+}
+let arr= [1, 5, 3, 9, 2];
+let theMax= findMax(arr);
+console.log(`Input: [${arr}], Output: ${theMax}`); 
 
 
 
@@ -84,6 +121,16 @@
 // Example:
 // Input: 5
 // Output: 120
+function factorialCalculation(num){
+    let factorial=1;
+    for(let i=1;i<=num;i++){
+    factorial=factorial*i;
+}
+return factorial;
+}
+let num = 5;
+let factorial = factorialCalculation(num);
+console.log(`Input: ${num}, Output: ${factorial}`); 
 
 
 
@@ -112,10 +159,22 @@
 // Output: true
 // Input: 10
 // Output: false (because it's divisible by 2 and 5)
+function isPrime(num){
+    for(let i=2;i<num /2 ;i++)
+    {
+        if(num%i==0){
+            return false;
+        }
+    }
+    return true
+}
+let num1 = 7;
+let  prime = isPrime(input1);
+console.log(`Input: ${num1}, Output: ${prime}`); 
 
-
-
-
+let num2= 10;
+let prime1 = isPrime(num2);
+console.log(`Input: ${num2}, Output: ${prime1}`);
 
 
 
@@ -138,6 +197,31 @@
 // Example:
 // Input: [1, 2, 2, 3, 4, 4, 5]
 // Output: [1, 2, 3, 4, 5]
+// 6. Remove Duplicates from an Array
+// Problem: Write a function that takes an array and returns a new array containing only the unique elements.
+
+function removeDuplicates(arr) {
+    let uniqueArray = [];
+    
+    for (let i = 0; i < arr.length; i++) {
+        
+        let j;
+        for (j = 0; j < uniqueArray.length; j++) {
+            if (arr[i] == uniqueArray[j]) {
+                break; 
+            }
+        }
+        if (j == uniqueArray.length) {
+            uniqueArray[uniqueArray.length] = arr[i]; 
+        }
+    }
+    
+    return uniqueArray;
+}
+let arr1 = [1, 2, 2, 3, 4, 4, 5];
+let arr2 = removeDuplicates(arr1);
+console.log(`Input: [${arr1}], Output: [${arr2}]`); 
+
 
 
 
@@ -191,7 +275,32 @@
 // Input: "hello world from javascript"
 // Output: "Hello World From Javascript"
 
+// 8. Capitalize the First Letter of Each Word
+// Problem: Write a function that takes a sentence and returns a new sentence with the first letter of each word capitalized.
 
+function capitalizeWords(sentence) {
+    let wordsArray = sentence.split(" ");
+    let capitalizedWords = [];
+    
+    for (let i = 0; i < wordsArray.length; i++) {
+        let currentWord = wordsArray[i];
+        
+
+        let firstLetter = currentWord[0].toUpperCase();
+        
+        let restOfWord = "";
+        for (let j = 1; j < currentWord.length; j++) {
+            restOfWord = restOfWord + currentWord[j]; 
+        }
+        let newWord = firstLetter + restOfWord;
+        capitalizedWords[capitalizedWords.length] = newWord;
+    }
+    return capitalizedWords.join(" ");
+}
+
+let sentence1 = "hello world from javascript";
+let sentence2 = capitalizeWords(sentence1);
+console.log(`Input: "${sentence1}", Output: "${sentence2}"`); 
 
 
 
@@ -219,6 +328,46 @@
 // Input: "hello", "world"
 // Output: false
 
+function checkAnagram(str1, str2) {
+    if (str1.length !== str2.length) {
+        return false;
+    }
+    let charCount1 = {};
+    let charCount2 = {};
+
+    for (let i = 0; i < str1.length; i++) {
+        let char1 = str1[i];
+        let char2 = str2[i];
+        
+        if (charCount1[char1]) {
+            charCount1[char1] = charCount1[char1] + 1;
+        } else {
+            charCount1[char1] = 1;
+        }
+        if (charCount2[char2]) {
+            charCount2[char2] = charCount2[char2] + 1;
+        } else {
+            charCount2[char2] = 1;
+        }
+    }
+    for (let key in charCount1) {
+        if (charCount1[key] !== charCount2[key]) {
+            return false;
+        }
+    }
+    return true;
+}
+let str1 = "listen";
+let str2 = "silent";
+let result = checkAnagram(str1, str2);
+console.log(`Input: "${str1}", "${str2}", Output: ${result}`); 
+
+let str3 = "hello";
+let str4 = "world";
+let result1 = checkAnagram(str3, str4);
+console.log(`Input: "${str3}", "${str4}", Output: ${result1}`); 
+
+
 
 
 
@@ -244,9 +393,22 @@
 // Example:
 // Input: [1, 2, 3, 4, 5, 6, 7], 3
 // Output: [[1, 2, 3], [4, 5, 6], [7]]
-
-
-
+function chunkArray(arr, size) {
+    let chunkedArray = [];
+    for (let i = 0; i < arr.length; i = i + size) {
+        let chunk = [];
+        for (let j = i; j < i + size && j < arr.length; j++) {
+        
+            chunk[chunk.length] = arr[j];
+        }
+        chunkedArray[chunkedArray.length] = chunk;
+    }
+    return chunkedArray;
+}
+let arry = [1, 2, 3, 4, 5, 6, 7];
+let size1 = 3;
+let arrResult = chunkArray(arry, size1);
+console.log(`Input: [${arry}], Size: ${size1}, Output: ${JSON.stringify(arrResult)}`); 
 
 
 
@@ -270,6 +432,24 @@
 // Example:
 // Input: [10, 5, 2, 7, 8, 3], 10
 // Output: [2, 8]
+function findTwoSum(arr, target) {
+    for (let i = 0; i < arr.length - 1; i++) {
+        
+        let firstNumber = arr[i];
+        for (let j = i + 1; j < arr.length; j++) {
+            
+            let secondNumber = arr[j];
+            if (firstNumber + secondNumber == target) {
+                return [firstNumber, secondNumber];
+            }
+        }
+    }
+    return [];
+}
+let input1_arr = [10, 5, 2, 7, 8, 3];
+let input1_target = 10;
+let res = findTwoSum(input1_arr, input1_target);
+console.log(`Input: [${input1_arr}], Target: ${input1_target}, Output: [${res}]`); 
 
 
 
@@ -324,7 +504,24 @@
 // Output: [3, 4]
 
 
+function findIntersection(arr1, arr2) {
+    let intersection = [];
+    for (let i = 0; i < arr1.length; i++) {
+     
+        for (let j = 0; j < arr2.length; j++) {
+            if (arr1[i] == arr2[j]) {
+                intersection[intersection.length] = arr2[j];
+                break; 
+            }
+        }
+    }
+    return intersection;
+}
 
+let a1= [1, 2, 3, 4];
+let a2 = [3, 4, 5, 6];
+let arrResult1 = findIntersection(a1, a2);
+console.log(`Input: [${a1}], [${a2}], Output: [${arrResult1}]`); 
 
 
 
